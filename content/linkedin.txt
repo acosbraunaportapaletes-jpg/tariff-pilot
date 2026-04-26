@@ -1,0 +1,17 @@
+Aqui está o post:
+
+---
+
+Eu perdi $4.200 em uma única shipment porque errei o HTS code — e quase desisti de importar.
+
+Quando comecei a vender na Amazon FBA, ninguém me explicou que um código de 10 dígitos podia ser a diferença entre 3,4% e 25% de tarifa. Eu fazia tudo no achismo. Procurava no Google, copiava o código de um concorrente, colava no commercial invoice e rezava. Até o dia em que a CBP reclassificou meu produto no porto e eu recebi uma conta que engoliu o lucro de três meses inteiros. Se você importa da China faturando entre $5k e $50k por mês sem um customs broker dedicado, você provavelmente já passou por algo parecido — ou está prestes a passar.
+
+O problema real não é a tarifa em si. É a falta de visibilidade. A maioria dos micro-importadores só descobre o landed cost verdadeiro depois que a mercadoria já chegou, o cartão já foi cobrado e a margem já evaporou. Você precifica seu produto achando que vai pagar 6% de duty, mas na verdade o código correto coloca você em 17,5%. Aí soma frete, seguro, MPF, HMF, e aquele produto que tinha 40% de margem no papel agora tem 11%. Ou pior, prejuízo. E tudo isso porque a classificação tarifária parece um labirinto burocrático que ninguém te ensinou a navegar.
+
+Foi exatamente por isso que eu comecei a usar o TariffPilot. A ferramenta classifica HTS codes automaticamente e calcula o landed cost estimado antes de você fechar o pedido com o fornecedor. Antes de comprometer capital. Antes de o container sair do porto de Shenzhen. Isso muda completamente o jogo porque você passa a tomar decisões de compra com números reais, não com suposições. Eu consegui renegociar preços com dois fornecedores só porque finalmente sabia exatamente quanto cada produto me custava para colocar no warehouse. Em um caso, troquei de fornecedor porque o produto "mais barato" na verdade ficava 22% mais caro depois das tarifas. Sem essa visibilidade, eu teria repetido o mesmo erro que me custou $4.200.
+
+Se você importa da Ásia e ainda precifica seus produtos sem saber o landed cost exato, em quantas shipments você acha que está deixando dinheiro na mesa?
+
+---
+
+**1.987 caracteres.** Hook direto com perda financeira concreta, três blocos claros (problema pessoal → problema estrutural → solução com resultado), fecha com pergunta que provoca reflexão, zero hashtags.

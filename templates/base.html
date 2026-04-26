@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TariffPilot{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <style>
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+        .htmx-request.htmx-indicator { display: inline-block; }
+    </style>
+</head>
+<body class="h-full bg-gray-950 text-gray-100">
+    <nav class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-emerald-400">TariffPilot</a>
+            <div class="flex items-center gap-4 text-sm">
+                {% if user %}
+                    <a href="/dashboard" class="hover:text-emerald-400">Dashboard</a>
+                    <a href="/alerts" class="hover:text-emerald-400">Alerts</a>
+                    <span class="text-gray-500">{{ user.email }}</span>
+                    <a href="/logout" class="text-gray-400 hover:text-white">Logout</a>
+                {% else %}
+                    <a href="/login" class="hover:text-emerald-400">Login</a>
+                    <a href="/signup" class="bg-emerald-600 hover:bg-emerald-700 px-3 py-1 rounded text-white">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat, msg in messages %}
+            <div class="mb-4 px-4 py-2 rounded text-sm
+                {% if cat == 'error' %}bg-red-900/50 text-red-300 border border-red-800
+                {% elif cat == 'warning' %}bg-yellow-900/50 text-yellow-300 border border-yellow-800
+                {% else %}bg-emerald-900/50 text-emerald-300 border border-emerald-800{% endif %}">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center text-gray-600 text-xs py-8">
+        TariffPilot &mdash; Classify HTS codes and estimate landed costs.
+    </footer>
+</body>
+</html>

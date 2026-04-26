@@ -1,0 +1,27 @@
+Here's the thread:
+
+---
+
+**1/8**
+Você importa da China pro seu e-commerce e já teve uma surpresa de US$2.000+ em tarifas que ninguém te avisou? Isso acontece toda semana com sellers de Amazon FBA e Shopify. E o problema começa num código que você provavelmente nunca ouviu falar: o HTS code.
+
+**2/8**
+HTS code é a classificação tarifária do seu produto. Errou o código? Paga tarifa errada. Às vezes 15% a mais do que deveria. Às vezes leva multa da CBP. E a maioria dos micro-importadores classifica no chute ou copia do fornecedor chinês.
+
+**3/8**
+Customs broker resolve isso — mas cobra $150-300 por shipment. Se você fatura $5k-$50k/mês, esse custo come sua margem tanto quanto a tarifa errada.
+
+**4/8**
+O TariffPilot faz a classificação HTS e calcula o landed cost completo do seu produto antes de você fechar o pedido. Duties, fees, frete estimado — tudo numa tela só.
+
+**5/8**
+Na prática: você descreve o produto, o sistema sugere o HTS code correto e mostra quanto vai pagar de tarifa. Sem surpresa na hora do desembaraço. Sem margem evaporando.
+
+**6/8**
+Isso é crítico agora porque as tarifas sobre produtos chineses mudaram várias vezes nos últimos meses. O que você pagava 7.5% pode estar em 25% hoje. Se você não recalculou seu landed cost, está vendendo no prejuízo sem saber.
+
+**7/8**
+Quem mais se beneficia: seller de Amazon FBA ou Shopify, importando da Ásia, sem broker dedicado, que precisa saber ANTES de comprar se o produto ainda faz sentido financeiramente. 📦
+
+**8/8**
+Se você importa e quer parar de adivinhar quanto vai pagar de tarifa, experimenta o TariffPilot. Link aqui → https://tariff-pilot.vercel.app

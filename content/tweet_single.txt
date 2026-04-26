@@ -1,0 +1,1 @@
+80% dos importadores pequenos classificam HTS codes errado e só descobrem quando a CBP cobra a diferença com juros. O problema não é a tarifa, é operar no escuro. TariffPilot classifica e calcula landed cost antes do embarque, pra margem não virar surpresa.

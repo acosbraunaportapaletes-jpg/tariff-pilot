@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - TariffPilot{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <a href="/dashboard" class="text-gray-400 hover:text-white text-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">{{ product.name }}</h1>
+    <form method="POST" action="/products/{{ product.id }}/recalc">
+        <button class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded font-medium text-sm">Recalculate</button>
+    </form>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+        <h2 class="font-semibold text-gray-400 text-sm mb-3">PRODUCT INFO</h2>
+        <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-400">HTS Code</span><span class="font-mono">{{ product.hts_code }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Description</span><span>{{ product.hts_desc or '-' }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Duty Rate</span><span>{{ '%.2f' % product.duty_rate_pct }}%</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">FOB</span><span>${{ '{:,.2f}'.format(product.fob_usd) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Freight</span><span>${{ '{:,.2f}'.format(product.freight_usd) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Insurance</span><span>${{ '{:,.2f}'.format(product.insurance_usd) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Units</span><span>{{ product.units }}</span></div>
+        </div>
+    </div>
+
+    {% if snapshots %}
+    {% set latest = snapshots[0] %}
+    <div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+        <h2 class="font-semibold text-gray-400 text-sm mb-3">LATEST COST BREAKDOWN</h2>
+        <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-400">Customs Value</span><span>${{ '{:,.2f}'.format(product.fob_usd + product.freight_usd + product.insurance_usd) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Duty Amount</span><span class="text-yellow-400">${{ '{:,.2f}'.format(latest.duty_amount) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">MPF</span><span>${{ '{:,.2f}'.format(latest.mpf) }}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">HMF</span><span>${{ '{:,.2f}'.format(latest.hmf) }}</span></div>
+            <div class="flex justify-between border-t border-gray-700 pt-2 mt-2">
+                <span class="font-semibold">Total Landed Cost</span>
+                <span class="font-bold text-emerald-400 text-lg">${{ '{:,.2f}'.format(latest.total_landed) }}</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if snapshots|length > 1 %}
+<div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+    <h2 class="font-semibold text-gray-400 text-sm mb-3">COST HISTORY</h2>
+    <table class="w-full text-sm">
+        <thead class="text-left text-gray-400 border-b border-gray-800">
+            <tr>
+                <th class="pb-2 pr-4">Date</th>
+                <th class="pb-2 pr-4">Duty</th>
+                <th class="pb-2 pr-4">MPF</th>
+                <th class="pb-2 pr-4">HMF</th>
+                <th class="pb-2">Total Landed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in snapshots %}
+            <tr class="border-b border-gray-800/50">
+                <td class="py-2 pr-4 text-gray-400">{{ s.calculated_at }}</td>
+                <td class="py-2 pr-4">${{ '{:,.2f}'.format(s.duty_amount) }}</td>
+                <td class="py-2 pr-4">${{ '{:,.2f}'.format(s.mpf) }}</td>
+                <td class="py-2 pr-4">${{ '{:,.2f}'.format(s.hmf) }}</td>
+                <td class="py-2 font-semibold">${{ '{:,.2f}'.format(s.total_landed) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TariffPilot{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">My Products</h1>
+    <button onclick="document.getElementById('add-modal').classList.toggle('hidden')"
+            class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded font-medium text-sm">+ Add Product</button>
+</div>
+
+<!-- Add Product Form -->
+<div id="add-modal" class="hidden bg-gray-900 border border-gray-800 rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-4">Add Product to Library</h2>
+
+    <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-1">Search HTS Code</label>
+        <form hx-post="/hts/search" hx-target="#modal-hts-results" class="flex gap-2">
+            <input type="text" name="query" placeholder="Describe your product..."
+                   class="flex-1 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            <button type="submit" class="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded text-sm">Search</button>
+        </form>
+        <div id="modal-hts-results" class="mt-2"></div>
+    </div>
+
+    <form method="POST" action="/products">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Product Name</label>
+                <input type="text" name="name" required
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">HTS Code</label>
+                <input type="text" name="hts_code" id="selected-hts" required placeholder="e.g. 6110.20.2075"
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Duty Rate (%)</label>
+                <input type="number" name="duty_rate" id="selected-duty" step="0.01" value="0"
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">FOB (USD)</label>
+                <input type="number" name="fob" step="0.01" value="0" required
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Freight (USD)</label>
+                <input type="number" name="freight" step="0.01" value="0"
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Insurance (USD)</label>
+                <input type="number" name="insurance" step="0.01" value="0"
+                       class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div>
+                <label class="block text-xs text-gray-400 mb-1">Units</label>
+                <input type="number" name="units" value="1" min="1"
+                       class="w-32 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+            </div>
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded font-medium text-sm mt-5">Save Product</button>
+        </div>
+    </form>
+</div>
+
+<!-- Products table -->
+{% if products %}
+<div class="overflow-x-auto">
+    <table class="w-full text-sm">
+        <thead class="text-left text-gray-400 border-b border-gray-800">
+            <tr>
+                <th class="pb-2 pr-4">Product</th>
+                <th class="pb-2 pr-4">HTS Code</th>
+                <th class="pb-2 pr-4">Duty %</th>
+                <th class="pb-2 pr-4">Total Landed</th>
+                <th class="pb-2 pr-4">Last Calc</th>
+                <th class="pb-2"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr class="border-b border-gray-800/50 hover:bg-gray-900/50" id="product-row-{{ p.id }}">
+                <td class="py-3 pr-4">
+                    <a href="/products/{{ p.id }}" class="text-emerald-400 hover:underline">{{ p.name }}</a>
+                </td>
+                <td class="py-3 pr-4 font-mono text-xs">{{ p.hts_code or '-' }}</td>
+                <td class="py-3 pr-4">{{ '%.1f' % (p.duty_rate_pct or 0) }}%</td>
+                <td class="py-3 pr-4 font-semibold">${{ '{:,.2f}'.format(p.total_landed or 0) }}</td>
+                <td class="py-3 pr-4 text-gray-500 text-xs">{{ p.calculated_at or '-' }}</td>
+                <td class="py-3">
+                    <button hx-delete="/products/{{ p.id }}" hx-target="#product-row-{{ p.id }}" hx-swap="outerHTML"
+                            hx-confirm="Delete this product?"
+                            class="text-red-400 hover:text-red-300 text-xs">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="text-center py-12 text-gray-500">
+    <p class="text-lg mb-2">No products yet</p>
+    <p class="text-sm">Click "Add Product" to save your first product with HTS classification and landed cost.</p>
+</div>
+{% endif %}
+{% endblock %}

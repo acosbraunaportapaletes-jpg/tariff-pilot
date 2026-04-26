@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}TariffPilot - Classify HTS Codes & Estimate Landed Costs{% endblock %}
+{% block content %}
+<div class="text-center py-12">
+    <h1 class="text-4xl font-bold mb-4">Classify HTS codes and<br>estimate landed costs</h1>
+    <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+        Stop guessing tariff rates. Search HTS codes, calculate duties, and track landed costs before they eat your margins.
+    </p>
+    {% if not user %}
+    <a href="/signup" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg text-lg">
+        Get Started Free
+    </a>
+    {% endif %}
+</div>
+
+<!-- Live demo calculator -->
+<div class="max-w-3xl mx-auto">
+    <div class="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-400">Try it: HTS Code Search</h2>
+        <form hx-post="/hts/search" hx-target="#hts-results" hx-indicator="#search-spinner" class="flex gap-3">
+            <input type="text" name="query" placeholder="Describe your product (e.g. cotton t-shirt, laptop, wine)"
+                   class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-2 text-white placeholder-gray-500 focus:border-emerald-500 focus:outline-none">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded font-medium">Search</button>
+            <span id="search-spinner" class="htmx-indicator text-emerald-400 self-center">Searching...</span>
+        </form>
+        <div id="hts-results" class="mt-4"></div>
+    </div>
+
+    <div class="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-400">Try it: Landed Cost Calculator</h2>
+        <form hx-post="/calc" hx-target="#calc-results" hx-indicator="#calc-spinner">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">FOB (USD)</label>
+                    <input type="number" name="fob" step="0.01" value="10000"
+                           class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Freight (USD)</label>
+                    <input type="number" name="freight" step="0.01" value="1200"
+                           class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Insurance (USD)</label>
+                    <input type="number" name="insurance" step="0.01" value="150"
+                           class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Duty Rate (%)</label>
+                    <input type="number" name="duty_rate" step="0.01" value="6.5"
+                           class="w-full bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">Units</label>
+                    <input type="number" name="units" value="100"
+                           class="w-32 bg-gray-800 border border-gray-700 rounded px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                </div>
+                <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded font-medium mt-5">Calculate</button>
+                <span id="calc-spinner" class="htmx-indicator text-emerald-400 mt-5">Calculating...</span>
+            </div>
+        </form>
+        <div id="calc-results" class="mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+            <div class="text-emerald-400 text-2xl mb-2">&#128269;</div>
+            <h3 class="font-semibold mb-2">HTS Code Lookup</h3>
+            <p class="text-gray-400 text-sm">Search by product description with fuzzy matching + AI-powered suggestions from OpenAI.</p>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+            <div class="text-emerald-400 text-2xl mb-2">&#128200;</div>
+            <h3 class="font-semibold mb-2">Landed Cost Calculator</h3>
+            <p class="text-gray-400 text-sm">Full breakdown: duty amount, MPF, HMF and total landed cost per unit.</p>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-5">
+            <div class="text-emerald-400 text-2xl mb-2">&#128276;</div>
+            <h3 class="font-semibold mb-2">Tariff Alerts</h3>
+            <p class="text-gray-400 text-sm">Get email alerts when duty rates change for products in your library.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

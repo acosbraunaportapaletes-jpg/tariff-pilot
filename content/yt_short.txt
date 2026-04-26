@@ -1,0 +1,63 @@
+# YouTube Short — TariffPilot (45-60s)
+
+---
+
+**[0-3s — PATTERN INTERRUPT]**
+
+🎬 *Close-up no rosto, expressão de choque*
+
+"Você tá PAGANDO tarifa errada e nem sabe."
+
+[CORTE]
+
+---
+
+**[BEAT 1 — O PROBLEMA] (3-15s)**
+
+"Toda vez que você importa um produto, existe um código HTS que define quanto você paga de tarifa. Classifica errado? Paga a mais — ou pior, leva multa na alfândega."
+
+[B-ROLL: tela de planilha caótica com códigos aduaneiros / contêiner no porto]
+
+[CORTE]
+
+---
+
+**[BEAT 2 — A SOLUÇÃO] (15-35s)**
+
+"O TariffPilot classifica o código HTS do seu produto automaticamente e calcula o landed cost antes de você fechar o pedido."
+
+[B-ROLL: tela do TariffPilot mostrando classificação + estimativa de custo]
+
+"Ou seja: você vê exatamente quanto vai pagar de tarifa, frete e imposto — antes da margem sumir."
+
+[CORTE]
+
+---
+
+**[BEAT 3 — PROVA / URGÊNCIA] (35-50s)**
+
+"Com as tarifas mudando toda semana, quem não simula antes de comprar tá apostando no escuro."
+
+[B-ROLL: manchetes sobre novas tarifas / gráfico de custos subindo]
+
+"Uma classificação errada pode custar 15, 20% da sua margem."
+
+[CORTE]
+
+---
+
+**[CTA] (50-58s)**
+
+*Olhando direto pra câmera*
+
+"Link na bio. Testa o TariffPilot antes que a próxima tarifa coma seu lucro."
+
+[B-ROLL: tela com logo TariffPilot + seta apontando pra baixo]
+
+---
+
+**Notas de produção:**
+- **Tom:** direto, urgente, sem enrolação
+- **Ritmo:** cortes secos a cada 5-8s pra manter retenção
+- **Música:** lo-fi tenso / beat trap instrumental baixo
+- **Legenda:** sempre ativa, palavras-chave em destaque (amarelo ou branco bold)

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TariffPilot - Classify HTS Codes & Estimate Landed Costs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            min-height: 100vh;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        nav {
+            border-bottom: 1px solid #1a1a1a;
+            padding: 16px 0;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #34d399;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: #a3a3a3;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+        }
+        .nav-links a:hover { color: #fff; }
+        .btn {
+            display: inline-block;
+            background: #059669;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #047857; }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 0 80px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #34d399, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #737373;
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 0 0 80px;
+        }
+        @media (max-width: 640px) {
+            .features { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+        }
+        .feature {
+            background: #111;
+            border: 1px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .feature h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .feature p {
+            font-size: 14px;
+            color: #737373;
+            line-height: 1.5;
+        }
+        .cta-section {
+            text-align: center;
+            padding: 60px 0 100px;
+            border-top: 1px solid #1a1a1a;
+        }
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .cta-section p {
+            color: #737373;
+            margin-bottom: 32px;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #404040;
+            font-size: 12px;
+            border-top: 1px solid #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">TariffPilot</a>
+            <div class="nav-links">
+                <a href="/login">Login</a>
+                <a href="/signup" class="btn btn-sm">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Classify HTS codes and estimate landed costs</h1>
+            <p>Stop guessing tariff rates. Search HTS codes, calculate duties, MPF, and HMF, and track your total landed cost before tariffs eat your margins.</p>
+            <a href="/signup" class="btn">Get Started Free &rarr;</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">&#128269;</div>
+                <h3>HTS Code Lookup</h3>
+                <p>Search by product description with fuzzy matching and AI-powered classification suggestions. Get the right tariff code in seconds.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128200;</div>
+                <h3>Landed Cost Calculator</h3>
+                <p>Full breakdown of duty amount, Merchandise Processing Fee, Harbor Maintenance Fee, and total landed cost per unit.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">&#128276;</div>
+                <h3>Tariff Change Alerts</h3>
+                <p>Save products to your library and get email alerts when duty rates change. Never be surprised by a tariff increase again.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Know your landed cost before you ship</h2>
+            <p>Free to start. No credit card required.</p>
+            <a href="/signup" class="btn">Create Free Account &rarr;</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">TariffPilot &copy; 2026</div>
+    </footer>
+</body>
+</html>

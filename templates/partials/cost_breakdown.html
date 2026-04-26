@@ -1,0 +1,46 @@
+<div class="bg-gray-800 rounded-lg p-4">
+    <h3 class="font-semibold text-emerald-400 mb-3">Landed Cost Breakdown</h3>
+    <div class="space-y-2 text-sm">
+        <div class="flex justify-between">
+            <span class="text-gray-400">Customs Value (FOB + Freight + Insurance)</span>
+            <span>${{ '{:,.2f}'.format(r.customs_value) }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400">Duty ({{ '%.2f' % r.duty_rate_pct }}%)</span>
+            <span class="text-yellow-400">${{ '{:,.2f}'.format(r.duty_amount) }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400">Merchandise Processing Fee (MPF)</span>
+            <span>${{ '{:,.2f}'.format(r.mpf) }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400">Harbor Maintenance Fee (HMF)</span>
+            <span>${{ '{:,.2f}'.format(r.hmf) }}</span>
+        </div>
+        <div class="flex justify-between border-t border-gray-700 pt-2 mt-2">
+            <span class="font-semibold">Total Landed Cost</span>
+            <span class="font-bold text-emerald-400 text-lg">${{ '{:,.2f}'.format(r.total_landed) }}</span>
+        </div>
+        <div class="flex justify-between text-gray-500">
+            <span>Per Unit</span>
+            <span>${{ '{:,.2f}'.format(r.per_unit) }}</span>
+        </div>
+    </div>
+    <!-- Visual bar -->
+    <div class="mt-4">
+        {% set total = r.total_landed if r.total_landed > 0 else 1 %}
+        {% set cv_pct = (r.customs_value / total * 100)|int %}
+        {% set duty_pct = (r.duty_amount / total * 100)|int %}
+        {% set fee_pct = 100 - cv_pct - duty_pct %}
+        <div class="flex h-4 rounded overflow-hidden text-xs">
+            <div class="bg-emerald-600" style="width:{{ cv_pct }}%" title="Customs Value"></div>
+            <div class="bg-yellow-500" style="width:{{ duty_pct }}%" title="Duty"></div>
+            <div class="bg-blue-500" style="width:{{ fee_pct }}%" title="Fees"></div>
+        </div>
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>Customs Value</span>
+            <span>Duty</span>
+            <span>Fees</span>
+        </div>
+    </div>
+</div>

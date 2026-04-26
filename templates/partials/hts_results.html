@@ -1,0 +1,35 @@
+{% if local_results %}
+<div class="mb-3">
+    <p class="text-xs text-gray-500 mb-2">Database matches:</p>
+    {% for r in local_results %}
+    <div class="flex items-center justify-between bg-gray-800 rounded p-3 mb-2 cursor-pointer hover:bg-gray-700"
+         onclick="document.getElementById('selected-hts') && (document.getElementById('selected-hts').value='{{ r.code }}'); document.getElementById('selected-duty') && (document.getElementById('selected-duty').value='{{ r.duty_rate_pct }}');">
+        <div>
+            <span class="font-mono text-emerald-400 text-sm">{{ r.code }}</span>
+            <span class="text-gray-300 text-sm ml-2">{{ r.description }}</span>
+        </div>
+        <span class="text-yellow-400 text-sm font-medium">{{ '%.1f' % r.duty_rate_pct }}%</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if ai_results %}
+<div>
+    <p class="text-xs text-gray-500 mb-2">AI suggestions (OpenAI):</p>
+    {% for r in ai_results %}
+    <div class="flex items-center justify-between bg-gray-800/60 border border-gray-700 rounded p-3 mb-2 cursor-pointer hover:bg-gray-700"
+         onclick="document.getElementById('selected-hts') && (document.getElementById('selected-hts').value='{{ r.code }}'); document.getElementById('selected-duty') && (document.getElementById('selected-duty').value='{{ r.duty_rate_pct }}');">
+        <div>
+            <span class="font-mono text-emerald-400 text-sm">{{ r.code }}</span>
+            <span class="text-gray-300 text-sm ml-2">{{ r.description }}</span>
+        </div>
+        <span class="text-yellow-400 text-sm font-medium">{{ r.duty_rate_pct }}%</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not local_results and not ai_results %}
+<p class="text-gray-500 text-sm">No matches found. Try a different description.</p>
+{% endif %}

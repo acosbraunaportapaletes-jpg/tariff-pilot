@@ -1,0 +1,31 @@
+# Reddit Post
+
+**Title:**
+Small importers: how do you handle HTS classification and landed cost surprises?
+
+**Body:**
+
+I've been deep in the weeds of US import/tariff stuff lately and I'm genuinely curious how other small sellers deal with this.
+
+Some context: I sell on Amazon FBA and also do some wholesale. Most of my inventory comes from China. For a while I just trusted my supplier's commercial invoice descriptions and whatever HTS code my freight forwarder slapped on. It worked — until it didn't.
+
+Last year I got hit with a $4,200 retroactive duty adjustment on a single shipment because the HTS code was wrong. Not fraudulently wrong, just... wrong. My product was classified under a heading with a 3.4% duty rate when it should have been under one with a 25% rate (Section 301). CBP caught it, and suddenly my margins on that entire product line were underwater for the quarter.
+
+After that I started learning about HTS classification myself and honestly it's a rabbit hole. The Harmonized Tariff Schedule is 99 chapters and thousands of subheadings. The difference between "article of plastic" and "article of rubber" can mean a 20%+ swing in duties. And with the tariff landscape changing constantly — new exclusions, expired exclusions, Section 301 lists getting updated — it feels like a part-time job just to stay current.
+
+What really gets me is that big importers have customs brokers and trade compliance teams handling this. But if you're doing $10k-$40k/month in imports, you're kind of in no man's land. Too much volume to ignore duties, not enough to justify a $5k/month compliance retainer. Most freight forwarders will file your ISF and entry but they're not doing deep classification work or modeling your actual landed costs before you place a PO.
+
+The things I've been trying to figure out:
+
+- How to accurately estimate landed cost BEFORE committing to a purchase order, not after the goods are already on the water
+- How to know if my products qualify for any duty exclusions or preferential treatment
+- How to catch misclassification before CBP does
+- Whether the new de minimis threshold changes are going to wreck the math on lower-value shipments
+
+I've seen some tools and spreadsheets floating around but most seem built for enterprise. The free government resources (CROSS rulings database, the USITC tariff search) are helpful but not exactly user-friendly for someone who isn't a licensed customs broker.
+
+I've started building out my own spreadsheet system to estimate landed costs per SKU but it's brittle and I'm always second-guessing the classification.
+
+For those of you importing from Asia at small-to-mid scale — how are you handling this? Are you just eating the risk? Using a specific tool or workflow? Doing your own classification? I'd love to hear what's actually working for people in this revenue range because most of the advice I find online is either "hire a broker" (expensive) or "just use the HTS search" (not that simple).
+
+**What's been your worst surprise when it comes to duties or tariffs on a shipment you thought you had figured out?**
